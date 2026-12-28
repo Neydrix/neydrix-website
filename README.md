@@ -1,72 +1,68 @@
 <div align="center">
 
-<!-- Banner / Logo -->
-<a href="https://neydrix-website.vercel.app/">
-  <img src="YOUR_LOGO_URL" alt="Neydrix Studio Logo" width="180" />
-</a>
-
 # **N E Y D R I X**
 
-*Digital craft, interactive 3D showcases, and founder-led studio engineering.*
+### Digital Craft · Interactive 3D · Modern Web Experiences
+
+*Official web presence for **Neydrix** — where design clarity meets engineering.*
 
 <br />
 
-<!-- Badges -->
-<p align="center">
-  <a href="https://neydrix-website.vercel.app/">
-    <img src="https://img.shields.io/badge/LIVE_SITE-neydrix--website.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Site" />
-  </a>
-  <a href="https://github.com/Neydrix/neydrix-website">
-    <img src="https://img.shields.io/badge/GITHUB-Neydrix%2Fneydrix--website-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" />
-  </a>
-  <img src="https://img.shields.io/badge/STATUS-PRE--LAUNCH_%2F_ACTIVE-2563EB?style=for-the-badge" alt="Status" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-91.6%25-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Next.js-App_Router-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Three.js-Interactive_3D-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-</p>
+<a href="https://neydrix-website.vercel.app/">
+  <img src="https://img.shields.io/badge/OFFICIAL_SITE-neydrix--website.vercel.app-0F172A?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Official Website" />
+</a>
+<a href="https://github.com/Neydrix/neydrix-website">
+  <img src="https://img.shields.io/badge/ORGANIZATION-Neydrix-111827?style=for-the-badge&logo=github&logoColor=F472B6" alt="GitHub Organization" />
+</a>
+<img src="https://img.shields.io/badge/STATUS-ACTIVE-10B981?style=for-the-badge" alt="Status" />
 
 <br />
 
-[Explore Live Demo](https://neydrix-website.vercel.app/) · [View Architecture](#architecture--highlights) · [Run Locally](#local-development)
+[Explore Official Site](https://neydrix-website.vercel.app/) · [What We Do](#what-we-do) · [Company Pillars](#company-pillars) · [Get in Touch](#connect)
 
 </div>
 
 ---
 
-## ✦ Overview
+## ✦ About Neydrix
 
-**Neydrix** is the official web presence for **Neydrix Studio**—built to present core services, selected work, founder profiles with portfolio links, structured project brief intake, and legal documentation with smooth mobile and desktop interactions.
+**Neydrix** is a studio and technology company built around high-impact digital products, interactive brand showcases, and thoughtful software systems. Our official website serves as the public home for our identity, selected work, leadership profiles, project inquiries, and core policies.
 
-- **🚀 Live Deployment:** [neydrix-website.vercel.app](https://neydrix-website.vercel.app/)
-- **🎨 Visual System:** Dark default theme with persistent light-mode support (`app/theme.css`) and pointer-reactive motion backgrounds (`components/extras/`).
-- **🧊 Interactive Showcase:** High-DPI 3D product presentation with automatic lighter rendering on constrained touch devices and a static fallback when WebGL cannot initialize.
-
----
-
-## ✦ Architecture & Highlights
-
-| Area | What It Covers | Key Locations |
-| :--- | :--- | :--- |
-| **Navigation & Chrome** | Responsive top bar, hamburger/full-screen menu, theme toggle, audio controls | `components/SiteChrome.tsx`<br>`components/extras/ThemeToggle.tsx` |
-| **3D Scene & Quality** | Interactive 3D laptop/object rendering and adaptive quality scaling | `three/`<br>`lib/useQuality.ts`, `lib/store.ts` |
-| **Work & Founders** | Case study previews and founder profiles (including external portfolio URLs) | `components/Work.tsx`<br>`lib/founders.ts` |
-| **Security & Routing** | Per-request CSP headers, `robots.txt`, sitemap, and `security.txt` | `proxy.ts`<br>`public/.well-known/security.txt` |
+- **🌐 Official Website:** [neydrix-website.vercel.app](https://neydrix-website.vercel.app/)
+- **⚡ Brand Experience:** Adaptive dark and light presentation with fluid motion and responsive layouts across desktop, tablet, and mobile.
+- **🧭 Built for Clarity:** Designed to communicate who we are, what we ship, and how teams can collaborate with us.
 
 ---
 
-## ✦ Project Structure
+## ✦ What We Do
 
-```text
-neydrix-website/
-├── app/            # Next.js routes, layouts, and theme.css
-├── components/     # UI sections, SiteChrome, Work, and extras/
-├── lib/            # Store, founders data, and adaptive quality hooks
-├── public/         # Static assets & .well-known/security.txt
-├── three/          # Interactive 3D scene setup & rendering
-├── proxy.ts        # Security & per-request CSP headers
-├── Dockerfile      # Container build configuration
-└── compose.yaml    # Local Docker Compose setup
+| Focus Area | Description |
+| :--- | :--- |
+| **Brand & Web Experiences** | Flagship websites, product launches, and conversion-focused digital identities. |
+| **Interactive 3D Showcases** | Real-time spatial visuals with graceful fallbacks for every device and connection. |
+| **Founders & Work** | Curated case studies, leadership directories, and direct portfolio links. |
+| **Trust & Operations** | Structured project brief intake, security disclosures, and public documentation. |
+
+---
+
+## ✦ Company Pillars
+
+- **Craft Over Noise:** Every interface, transition, and word earns its place.
+- **Performance First:** Fast first impressions on flagship hardware and everyday devices alike.
+- **Founder-Led Execution:** Direct ownership from initial concept through launch and iteration.
+- **Security by Default:** Responsible routing, clear boundaries, and transparent standards.
+
+---
+
+## ✦ Connect
+
+- **Website:** [https://neydrix-website.vercel.app/](https://neydrix-website.vercel.app/)
+- **GitHub:** [https://github.com/Neydrix](https://github.com/Neydrix)
+
+<div align="center">
+
+<br />
+
+**© Neydrix. All rights reserved.**
+
+</div>

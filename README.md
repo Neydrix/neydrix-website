@@ -1,29 +1,49 @@
+<div align="center">
+
 # NEYDRIX
 
-## Run with Docker
+**Digital craft, interactive 3D showcases, and founder-led studio engineering.**
 
-Use Docker Desktop on macOS or Windows, or Docker Engine with the Compose plugin on Linux. Use Linux containers.
+[![Live Site](https://img.shields.io/badge/Live%20Site-neydrix--website.vercel.app-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white)](https://neydrix-website.vercel.app/)
+[![Repository](https://img.shields.io/badge/GitHub-Neydrix%2Fneydrix--website-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Neydrix/neydrix-website)
+[![Status](https://img.shields.io/badge/Status-Pre--Launch%20%2F%20Active-2563EB?style=for-the-badge)](#launch-checklist)
 
-```sh
+<br />
+
+<a href="https://neydrix-website.vercel.app/">
+  <img src="public/logo.png" alt="Neydrix Studio" width="420" />
+</a>
+
+</div>
+
+---
+
+## Overview
+
+**Neydrix** is the official web presence for Neydrix Studio—built to present core services, selected work, founder profiles with portfolio links, project brief intake, and legal documentation with smooth mobile and desktop interactions.
+
+- **Live Deployment:** [https://neydrix-website.vercel.app/](https://neydrix-website.vercel.app/)
+- **Visual System:** Dark default theme with persistent light-mode support (`app/theme.css`) and pointer-reactive motion backgrounds (`components/extras/`).
+- **Interactive Showcase:** High-DPI 3D product presentation with automatic lighter rendering on constrained touch devices and a static fallback when WebGL cannot initialize.
+
+---
+
+## Highlights & Architecture
+
+| Area | What It Covers | Key Locations |
+| :--- | :--- | :--- |
+| **Navigation & Chrome** | Responsive top bar, hamburger/full-screen menu, theme toggle, audio controls | `components/SiteChrome.tsx`, `components/extras/ThemeToggle.tsx` |
+| **3D Scene & Quality** | Interactive 3D laptop/object rendering and adaptive quality scaling | `three/`, `lib/useQuality.ts`, `lib/store.ts` |
+| **Work & Founders** | Case study previews and founder profiles (including portfolio URLs) | `components/Work.tsx`, `lib/founders.ts` |
+| **Security & Routing** | Per-request CSP headers, `robots.txt`, sitemap, and `security.txt` | `proxy.ts`, `public/.well-known/security.txt` |
+
+---
+
+## Local Development
+
+### Run with Docker
+
+Use Docker Desktop on macOS or Windows, or Docker Engine with the Compose plugin on Linux (Linux containers):
+
+```bash
 docker compose up --build
-```
-
-Open [http://localhost:3000](http://localhost:3000). Stop the app with `docker compose down`. If port 3000 is already in use, set `WEB_PORT=3100` in a local `.env` file next to `compose.yaml` and use port 3100 instead.
-
-No credentials are required. The homepage uses its built-in laptop model by default. To use a custom model, set `NEXT_PUBLIC_MODEL_URL` in the local `.env` file and rebuild. Use a publicly accessible URL; it is embedded in the browser bundle.
-
-## Check on a phone
-
-1. Connect the phone and Docker host to the same Wi-Fi network.
-2. Open `http://<host-LAN-IP>:3000` on the phone, substituting your published port if needed. Use the computer's LAN IP, not `localhost`, and allow the port through the host firewall on your trusted network.
-3. Check the homepage in portrait and landscape, then open Services, Work, and Founders. Try the Work preview switch and the footer's email and phone links.
-
-Modern Safari, Chrome, Firefox, and Edge are recommended. The homepage uses its lighter 3D mode on narrow and smaller touch displays, with a static illustration if WebGL cannot start. Browser features such as clipboard copying may need HTTPS on a phone; use a TLS-enabled reverse proxy for public hosting rather than exposing the container directly.
-
-## Themes, background and security
-
-- Dark is the default theme; a visitor's light choice is remembered. Theme styles are in `app/theme.css`; the star/snow background is in `components/extras/`.
-- Before deploying, set `NEXT_PUBLIC_SITE_URL` to your real domain (used by the sitemap, robots.txt and link previews).
-- `proxy.ts` sends a per-request Content Security Policy, so pages are rendered on the server for each request (they cannot be exported as static files). Add any new external script, image or API origin there.
-- Review the Privacy and Terms pages, and renew the `Expires` date in `public/.well-known/security.txt` every year.
-- To judge speed on a phone, use a production run (`npm run build && npm start`), not `npm run dev`, which is much slower.

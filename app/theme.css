@@ -1,0 +1,85 @@
+/* Additive theme layer. globals.css is unchanged; delete this import to remove it. */
+:root{color-scheme:light}
+body{transition:background-color .35s,color .35s}
+.card,.pill,footer a,.field{transition:background-color .35s,color .35s,border-color .35s,box-shadow .25s,transform .25s,translate .25s}
+article.card:hover,ol>li.card:hover{translate:0 -4px;box-shadow:0 20px 44px #1118271f}
+:focus-visible{outline:2px solid var(--color-studio);outline-offset:2px}
+::selection{background:#2563eb40}
+.ambient{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+/* Homepage: once the opaque lower section fills the screen, let the background show through */
+main>div.bg-paper{transition:background-color .6s}
+html[data-past-scene] main>div.bg-paper{background:transparent}
+html[data-past-scene] div.fixed.inset-0:has(+header){visibility:hidden}
+
+html.dark{color-scheme:dark;--color-paper:#070b16;--color-ink:#e8edf7;--color-studio:#60a5fa}
+html.dark .card{background:#111829ee;box-shadow:0 12px 32px #0007;border:1px solid #ffffff14}
+html.dark .pill{background:#1a2338e6;color:#e8edf7;box-shadow:0 4px 16px #0006}
+html.dark .pill[aria-pressed=true],html.dark .pill[aria-current=page]{background:#e8edf7!important;color:#0b1020!important}
+html.dark .pill.cta{background:var(--accent);color:var(--on-accent)}
+html.dark .pill.bg-honey\!{color:#111827}
+html.dark #contact span.size-12{background:#fff}
+html.dark .field{background:#0c1322;border-color:#ffffff33}
+html.dark :is(.bg-white,.bg-white\/65,.bg-white\/70,.bg-white\/75,.bg-white\/80,.bg-white\/85){background-color:#18213599}
+html.dark dialog .bg-white{background-color:#182135}
+html.dark :is(.border-white,.border-white\/80,.border-white\/90){border-color:#ffffff1f}
+html.dark button.border-4.border-white[aria-pressed=true]{border-color:#e8edf7}
+html.dark #contact a:hover{background-color:#22304d}
+/* Light accent surfaces keep dark text */
+html.dark :is(.bg-coral,.bg-mint,.bg-honey,.text-ink.bg-coral,.text-ink.bg-mint,.bg-amber-200,.bg-blue-200,.bg-emerald-200,.bg-rose-200){color:#111827}
+html.dark :is(.bg-studio){color:#fff}
+html.dark span.bg-studio{background-color:#2563eb}
+html.dark button.bg-studio{background-color:#2563eb}
+
+/* Soft colour wash behind everything */
+.aurora{position:fixed;inset:-10%;pointer-events:none;z-index:-2;background:
+  radial-gradient(40% 35% at 15% 20%,#f9a8d455,transparent 70%),
+  radial-gradient(38% 38% at 85% 30%,#a78bfa45,transparent 70%),
+  radial-gradient(45% 35% at 50% 95%,#fde04740,transparent 70%)}
+html.dark .aurora{background:
+  radial-gradient(40% 35% at 15% 20%,#2563eb33,transparent 70%),
+  radial-gradient(38% 38% at 85% 30%,#7c3aed2e,transparent 70%),
+  radial-gradient(45% 35% at 50% 95%,#06b6d426,transparent 70%)}
+
+/* Gradient headlines */
+h1{background:linear-gradient(100deg,#1d4ed8,#7c3aed 50%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+html.dark h1{background-image:linear-gradient(100deg,#fff,#93c5fd 45%,#c4b5fd)}
+
+/* Shine sweeping across the main buttons */
+.pill.cta{position:relative;overflow:hidden}
+.pill.cta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+
+@media(hover:hover) and (pointer:fine){
+  .aurora{animation:drift 24s ease-in-out infinite alternate}
+}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.06)}}
+
+/* Phones: live blur is the costliest effect, so use solid surfaces instead */
+@media(pointer:coarse),(max-width:767px){
+  *,*::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  header.site-header{background-color:var(--color-paper)}
+}
+
+@media(prefers-reduced-motion:reduce){.pill.cta::after,.aurora{animation:none}}
+@media(prefers-reduced-motion:reduce){body,.card,.pill,main>div.bg-paper,footer a,.field{transition:none}}
+@media print{.ambient,.aurora,.extras-dock{display:none}}
+
+/* Header and menu */
+.nav-icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:99px;transition:background-color .2s,transform .2s}
+.nav-icon:hover{background:#80808022}
+.nav-icon:active,.pill:active{transform:scale(.94)}
+.nav-link{position:relative;padding:.5rem 0;font-weight:600;opacity:.75;transition:opacity .2s}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--color-studio);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav-link:hover,.nav-link[aria-current=page]{opacity:1}
+.nav-link:hover::after,.nav-link[aria-current=page]::after{transform:scaleX(1)}
+.menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--color-paper);color:var(--color-ink);overscroll-behavior:contain}
+.menu[open]{animation:menu-in .3s cubic-bezier(.2,.7,.2,1)}
+html:has(.menu[open]){overflow:hidden}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid #80808033;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;animation:item-in .45s cubic-bezier(.2,.7,.2,1) backwards}
+.menu-item[aria-current=page]{color:var(--color-studio)}
+@keyframes menu-in{from{opacity:0;transform:translateY(-12px)}}
+@keyframes item-in{from{opacity:0;transform:translateY(16px)}}
+main{animation:page-in .5s ease-out}
+@keyframes page-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.menu[open],.menu-item,main{animation:none}}

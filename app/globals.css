@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@theme{--color-paper:#faf9f6;--color-ink:#111827;--color-studio:#2563eb;--color-coral:#ff6b6b;--color-mint:#10b981;--color-honey:#f59e0b}
+html{scroll-behavior:smooth}body{background:var(--color-paper);color:var(--color-ink)}
+@layer components {
+.card{pointer-events:auto;background:#fffffff0;border-radius:24px;padding:1.5rem;box-shadow:0 12px 32px #11182714}
+:root{--accent:#2563eb;--on-accent:#fff}
+.pill{pointer-events:auto;border-radius:99px;padding:.5rem 1rem;font-weight:600;background:#fffc;backdrop-filter:blur(12px);box-shadow:0 4px 16px #11182718;transition:transform .15s}
+.pill[aria-pressed=true]{background:var(--color-ink);color:#fff}
+.pill.cta{background:var(--accent);color:var(--on-accent)}
+.field{display:block;width:100%;border:1px solid #11182740;border-radius:12px;padding:.6rem;background:#fff}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100%);background:var(--color-paper);color:var(--color-ink)}
+.drawer::backdrop{background:#11182766}
+.drawer[open]{animation:slide .3s ease-out}
+}
+@keyframes slide{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer[open]{animation:none}}
+html,body{overflow-x:clip}
+@layer base{section[id],footer[id]{scroll-margin-top:6rem}}

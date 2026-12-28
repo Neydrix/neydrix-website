@@ -1,0 +1,13 @@
+.git
+.figma
+.next
+node_modules
+coverage
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.npmrc
+**/.env
+**/.env.*
+**/.npmrc
